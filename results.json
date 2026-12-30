@@ -1,0 +1,2241 @@
+{
+  "versions": {
+    "node": "v22.23.4",
+    "python": "Python 3.9.6",
+    "ruby": "2.6.10",
+    "csv": "3.0.9",
+    "sharp": "0.35.6",
+    "vips": "8.18.8",
+    "webp": "1.6.0",
+    "aom": "3.15.3",
+    "zlib": "1.3.1-e00f703",
+    "svgo": "4.1.0",
+    "papaparse": "5.7.2",
+    "gpt-tokenizer": "4.1.2",
+    "lossless-json": "4.3.4"
+  },
+  "studies": {
+    "json": {
+      "columns": [
+        "JavaScript",
+        "Python",
+        "Ruby",
+        "lossless-json"
+      ],
+      "rows": [
+        {
+          "name": "Adjacent integers",
+          "source": "[9007199254740992, 9007199254740993]",
+          "expected": "[9007199254740992,9007199254740993]",
+          "key": "adjacent-integers",
+          "cells": [
+            "Collision",
+            "Exact",
+            "Exact",
+            "Exact"
+          ],
+          "outputs": [
+            "[9007199254740992,9007199254740992]",
+            "[9007199254740992,9007199254740993]",
+            "[9007199254740992,9007199254740993]",
+            "[9007199254740992,9007199254740993]"
+          ]
+        },
+        {
+          "name": "Quoted identifier",
+          "source": "{ \"sku\": \"00017\", \"qty\": 17 }",
+          "expected": "{\"sku\":\"00017\",\"qty\":17}",
+          "key": "quoted-identifier",
+          "cells": [
+            "Exact",
+            "Exact",
+            "Exact",
+            "Exact"
+          ],
+          "outputs": [
+            "{\"sku\":\"00017\",\"qty\":17}",
+            "{\"sku\":\"00017\",\"qty\":17}",
+            "{\"sku\":\"00017\",\"qty\":17}",
+            "{\"sku\":\"00017\",\"qty\":17}"
+          ]
+        },
+        {
+          "name": "Decimal scale",
+          "source": "{ \"total\": 123456789.1234567890 }",
+          "expected": "{\"total\":123456789.1234567890}",
+          "key": "decimal-scale",
+          "cells": [
+            "Rounding",
+            "Rounding",
+            "Rounding",
+            "Exact"
+          ],
+          "outputs": [
+            "{\"total\":123456789.12345679}",
+            "{\"total\":123456789.12345679}",
+            "{\"total\":123456789.12345679}",
+            "{\"total\":123456789.1234567890}"
+          ]
+        },
+        {
+          "name": "Whitespace inside text",
+          "source": "[ \"two  spaces\", \"line\\nbreak\" ]",
+          "expected": "[\"two  spaces\",\"line\\nbreak\"]",
+          "key": "whitespace-inside-text",
+          "cells": [
+            "Exact",
+            "Exact",
+            "Exact",
+            "Exact"
+          ],
+          "outputs": [
+            "[\"two  spaces\",\"line\\nbreak\"]",
+            "[\"two  spaces\",\"line\\nbreak\"]",
+            "[\"two  spaces\",\"line\\nbreak\"]",
+            "[\"two  spaces\",\"line\\nbreak\"]"
+          ]
+        },
+        {
+          "name": "Exact boundary",
+          "source": "[9007199254740991,9007199254740992]",
+          "expected": "[9007199254740991,9007199254740992]",
+          "key": "exact-boundary",
+          "cells": [
+            "Exact",
+            "Exact",
+            "Exact",
+            "Exact"
+          ],
+          "outputs": [
+            "[9007199254740991,9007199254740992]",
+            "[9007199254740991,9007199254740992]",
+            "[9007199254740991,9007199254740992]",
+            "[9007199254740991,9007199254740992]"
+          ]
+        },
+        {
+          "name": "Larger integer",
+          "source": "{\"id\":18446744073709551615}",
+          "expected": "{\"id\":18446744073709551615}",
+          "key": "larger-integer",
+          "cells": [
+            "Rounding",
+            "Exact",
+            "Exact",
+            "Exact"
+          ],
+          "outputs": [
+            "{\"id\":18446744073709552000}",
+            "{\"id\":18446744073709551615}",
+            "{\"id\":18446744073709551615}",
+            "{\"id\":18446744073709551615}"
+          ]
+        },
+        {
+          "name": "Fraction",
+          "source": "[0.1,0.2,0.3]",
+          "expected": "[0.1,0.2,0.3]",
+          "key": "fraction",
+          "cells": [
+            "Exact",
+            "Exact",
+            "Exact",
+            "Exact"
+          ],
+          "outputs": [
+            "[0.1,0.2,0.3]",
+            "[0.1,0.2,0.3]",
+            "[0.1,0.2,0.3]",
+            "[0.1,0.2,0.3]"
+          ]
+        },
+        {
+          "name": "Trailing zeros",
+          "source": "{\"price\":1.00}",
+          "expected": "{\"price\":1.00}",
+          "key": "trailing-zeros",
+          "cells": [
+            "Spelling",
+            "Spelling",
+            "Spelling",
+            "Exact"
+          ],
+          "outputs": [
+            "{\"price\":1}",
+            "{\"price\":1.0}",
+            "{\"price\":1.0}",
+            "{\"price\":1.00}"
+          ]
+        },
+        {
+          "name": "Scientific notation",
+          "source": "[1e-7,1e+21]",
+          "expected": "[1e-7,1e+21]",
+          "key": "scientific-notation",
+          "cells": [
+            "Exact",
+            "Spelling",
+            "Spelling",
+            "Exact"
+          ],
+          "outputs": [
+            "[1e-7,1e+21]",
+            "[1e-07,1e+21]",
+            "[1.0e-07,1.0e+21]",
+            "[1e-7,1e+21]"
+          ]
+        },
+        {
+          "name": "Negative zero",
+          "source": "[-0,0]",
+          "expected": "[-0,0]",
+          "key": "negative-zero",
+          "cells": [
+            "Zero sign",
+            "Zero sign",
+            "Zero sign",
+            "Exact"
+          ],
+          "outputs": [
+            "[0,0]",
+            "[0,0]",
+            "[0,0]",
+            "[-0,0]"
+          ]
+        },
+        {
+          "name": "Very small number",
+          "source": "[1e-400]",
+          "expected": "[1e-400]",
+          "key": "very-small-number",
+          "cells": [
+            "Underflow",
+            "Underflow",
+            "Underflow",
+            "Exact"
+          ],
+          "outputs": [
+            "[0]",
+            "[0.0]",
+            "[0.0]",
+            "[1e-400]"
+          ]
+        },
+        {
+          "name": "Quoted big integer",
+          "source": "{\"id\":\"18446744073709551615\"}",
+          "expected": "{\"id\":\"18446744073709551615\"}",
+          "key": "quoted-big-integer",
+          "cells": [
+            "Exact",
+            "Exact",
+            "Exact",
+            "Exact"
+          ],
+          "outputs": [
+            "{\"id\":\"18446744073709551615\"}",
+            "{\"id\":\"18446744073709551615\"}",
+            "{\"id\":\"18446744073709551615\"}",
+            "{\"id\":\"18446744073709551615\"}"
+          ]
+        },
+        {
+          "name": "Safe limit",
+          "source": "[9007199254740991]",
+          "key": "safe-limit",
+          "cells": [
+            "Exact",
+            "Exact",
+            "Exact",
+            "Exact"
+          ],
+          "outputs": [
+            "[9007199254740991]",
+            "[9007199254740991]",
+            "[9007199254740991]",
+            "[9007199254740991]"
+          ]
+        },
+        {
+          "name": "Adjacent negative IDs",
+          "source": "[-9007199254740992,-9007199254740993]",
+          "key": "adjacent-negative-ids",
+          "cells": [
+            "Collision",
+            "Exact",
+            "Exact",
+            "Exact"
+          ],
+          "outputs": [
+            "[-9007199254740992,-9007199254740992]",
+            "[-9007199254740992,-9007199254740993]",
+            "[-9007199254740992,-9007199254740993]",
+            "[-9007199254740992,-9007199254740993]"
+          ]
+        },
+        {
+          "name": "Adjacent unsigned IDs",
+          "source": "[18446744073709551614,18446744073709551615]",
+          "key": "adjacent-unsigned-ids",
+          "cells": [
+            "Collision",
+            "Exact",
+            "Exact",
+            "Exact"
+          ],
+          "outputs": [
+            "[18446744073709552000,18446744073709552000]",
+            "[18446744073709551614,18446744073709551615]",
+            "[18446744073709551614,18446744073709551615]",
+            "[18446744073709551614,18446744073709551615]"
+          ]
+        },
+        {
+          "name": "Quoted pair",
+          "source": "[\"9007199254740992\",\"9007199254740993\"]",
+          "key": "quoted-pair",
+          "cells": [
+            "Exact",
+            "Exact",
+            "Exact",
+            "Exact"
+          ],
+          "outputs": [
+            "[\"9007199254740992\",\"9007199254740993\"]",
+            "[\"9007199254740992\",\"9007199254740993\"]",
+            "[\"9007199254740992\",\"9007199254740993\"]",
+            "[\"9007199254740992\",\"9007199254740993\"]"
+          ]
+        },
+        {
+          "name": "Signed limit",
+          "source": "[9223372036854775807]",
+          "key": "signed-limit",
+          "cells": [
+            "Rounding",
+            "Exact",
+            "Exact",
+            "Exact"
+          ],
+          "outputs": [
+            "[9223372036854776000]",
+            "[9223372036854775807]",
+            "[9223372036854775807]",
+            "[9223372036854775807]"
+          ]
+        },
+        {
+          "name": "Signed minimum",
+          "source": "[-9223372036854775808]",
+          "key": "signed-minimum",
+          "cells": [
+            "Rounding",
+            "Exact",
+            "Exact",
+            "Exact"
+          ],
+          "outputs": [
+            "[-9223372036854776000]",
+            "[-9223372036854775808]",
+            "[-9223372036854775808]",
+            "[-9223372036854775808]"
+          ]
+        },
+        {
+          "name": "Exponent integer",
+          "source": "[9007199254740993e0]",
+          "key": "exponent-integer",
+          "cells": [
+            "Rounding",
+            "Rounding",
+            "Rounding",
+            "Exact"
+          ],
+          "outputs": [
+            "[9007199254740992]",
+            "[9007199254740992.0]",
+            "[9.007199254740992e+15]",
+            "[9007199254740993e0]"
+          ]
+        },
+        {
+          "name": "High precision",
+          "source": "[0.10000000000000001]",
+          "key": "high-precision",
+          "cells": [
+            "Rounding",
+            "Rounding",
+            "Rounding",
+            "Exact"
+          ],
+          "outputs": [
+            "[0.1]",
+            "[0.1]",
+            "[0.1]",
+            "[0.10000000000000001]"
+          ]
+        },
+        {
+          "name": "Subnormal",
+          "source": "[5e-324]",
+          "key": "subnormal",
+          "cells": [
+            "Exact",
+            "Exact",
+            "Spelling",
+            "Exact"
+          ],
+          "outputs": [
+            "[5e-324]",
+            "[5e-324]",
+            "[5.0e-324]",
+            "[5e-324]"
+          ]
+        },
+        {
+          "name": "Decimal padding",
+          "source": "[123.4500]",
+          "key": "decimal-padding",
+          "cells": [
+            "Spelling",
+            "Spelling",
+            "Spelling",
+            "Exact"
+          ],
+          "outputs": [
+            "[123.45]",
+            "[123.45]",
+            "[123.45]",
+            "[123.4500]"
+          ]
+        },
+        {
+          "name": "Account code",
+          "source": "{\"account\":\"000071\"}",
+          "key": "account-code",
+          "cells": [
+            "Exact",
+            "Exact",
+            "Exact",
+            "Exact"
+          ],
+          "outputs": [
+            "{\"account\":\"000071\"}",
+            "{\"account\":\"000071\"}",
+            "{\"account\":\"000071\"}",
+            "{\"account\":\"000071\"}"
+          ]
+        },
+        {
+          "name": "Nested orders",
+          "source": "{\"orders\":[{\"id\":9007199254740993},{\"id\":9007199254740992}]}",
+          "key": "nested-orders",
+          "cells": [
+            "Collision",
+            "Exact",
+            "Exact",
+            "Exact"
+          ],
+          "outputs": [
+            "{\"orders\":[{\"id\":9007199254740992},{\"id\":9007199254740992}]}",
+            "{\"orders\":[{\"id\":9007199254740993},{\"id\":9007199254740992}]}",
+            "{\"orders\":[{\"id\":9007199254740993},{\"id\":9007199254740992}]}",
+            "{\"orders\":[{\"id\":9007199254740993},{\"id\":9007199254740992}]}"
+          ]
+        }
+      ]
+    },
+    "csv": {
+      "columns": [
+        "Split",
+        "Papa Parse",
+        "Python csv",
+        "Ruby CSV"
+      ],
+      "rows": [
+        {
+          "name": "Leading zeros",
+          "source": "zip,city\n02108,Boston",
+          "expected": "[[\"zip\",\"city\"],[\"02108\",\"Boston\"]]",
+          "key": "leading-zeros",
+          "outputs": [
+            "[[\"zip\",\"city\"],[\"02108\",\"Boston\"]]",
+            "[[\"zip\",\"city\"],[\"02108\",\"Boston\"]]",
+            "[[\"zip\",\"city\"],[\"02108\",\"Boston\"]]",
+            "[[\"zip\",\"city\"],[\"02108\",\"Boston\"]]"
+          ],
+          "cells": [
+            "Match",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Embedded comma",
+          "source": "id,name\n1,\"Lee, Jo\"",
+          "expected": "[[\"id\",\"name\"],[\"1\",\"Lee, Jo\"]]",
+          "key": "embedded-comma",
+          "outputs": [
+            "[[\"id\",\"name\"],[\"1\",\"\\\"Lee\",\" Jo\\\"\"]]",
+            "[[\"id\",\"name\"],[\"1\",\"Lee, Jo\"]]",
+            "[[\"id\",\"name\"],[\"1\",\"Lee, Jo\"]]",
+            "[[\"id\",\"name\"],[\"1\",\"Lee, Jo\"]]"
+          ],
+          "cells": [
+            "Changed",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Escaped quote",
+          "source": "id,item\n1,\"12\"\" ruler\"",
+          "expected": "[[\"id\",\"item\"],[\"1\",\"12\\\" ruler\"]]",
+          "key": "escaped-quote",
+          "outputs": [
+            "[[\"id\",\"item\"],[\"1\",\"\\\"12\\\"\\\" ruler\\\"\"]]",
+            "[[\"id\",\"item\"],[\"1\",\"12\\\" ruler\"]]",
+            "[[\"id\",\"item\"],[\"1\",\"12\\\" ruler\"]]",
+            "[[\"id\",\"item\"],[\"1\",\"12\\\" ruler\"]]"
+          ],
+          "cells": [
+            "Changed",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Embedded newline",
+          "source": "id,note\n1,\"Front door\nRing bell\"",
+          "expected": "[[\"id\",\"note\"],[\"1\",\"Front door\\nRing bell\"]]",
+          "key": "embedded-newline",
+          "outputs": [
+            "[[\"id\",\"note\"],[\"1\",\"\\\"Front door\"],[\"Ring bell\\\"\"]]",
+            "[[\"id\",\"note\"],[\"1\",\"Front door\\nRing bell\"]]",
+            "[[\"id\",\"note\"],[\"1\",\"Front door\\nRing bell\"]]",
+            "[[\"id\",\"note\"],[\"1\",\"Front door\\nRing bell\"]]"
+          ],
+          "cells": [
+            "Changed",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Empty final cell",
+          "source": "id,role\n007,",
+          "expected": "[[\"id\",\"role\"],[\"007\",\"\"]]",
+          "key": "empty-final-cell",
+          "outputs": [
+            "[[\"id\",\"role\"],[\"007\",\"\"]]",
+            "[[\"id\",\"role\"],[\"007\",\"\"]]",
+            "[[\"id\",\"role\"],[\"007\",\"\"]]",
+            "[[\"id\",\"role\"],[\"007\",\"\"]]"
+          ],
+          "cells": [
+            "Match",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Unicode",
+          "source": "k,v\n1,\"東京\"",
+          "expected": "[[\"k\",\"v\"],[\"1\",\"東京\"]]",
+          "key": "unicode",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"1\",\"\\\"東京\\\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"東京\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"東京\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"東京\"]]"
+          ],
+          "cells": [
+            "Changed",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Quote and comma",
+          "source": "k,v\n1,\"She said, \"\"Go\"\"\"",
+          "expected": "[[\"k\",\"v\"],[\"1\",\"She said, \\\"Go\\\"\"]]",
+          "key": "quote-and-comma",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"1\",\"\\\"She said\",\" \\\"\\\"Go\\\"\\\"\\\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"She said, \\\"Go\\\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"She said, \\\"Go\\\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"She said, \\\"Go\\\"\"]]"
+          ],
+          "cells": [
+            "Changed",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Padding",
+          "source": "k,v\n1,\" padded \"",
+          "expected": "[[\"k\",\"v\"],[\"1\",\" padded \"]]",
+          "key": "padding",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"1\",\"\\\" padded \\\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\" padded \"]]",
+            "[[\"k\",\"v\"],[\"1\",\" padded \"]]",
+            "[[\"k\",\"v\"],[\"1\",\" padded \"]]"
+          ],
+          "cells": [
+            "Changed",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Two lines",
+          "source": "k,v\n1,\"a\nb\"",
+          "expected": "[[\"k\",\"v\"],[\"1\",\"a\\nb\"]]",
+          "key": "two-lines",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"1\",\"\\\"a\"],[\"b\\\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"a\\nb\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"a\\nb\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"a\\nb\"]]"
+          ],
+          "cells": [
+            "Changed",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Empty string",
+          "source": "k,v\n1,\"\"",
+          "expected": "[[\"k\",\"v\"],[\"1\",\"\"]]",
+          "key": "empty-string",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"1\",\"\\\"\\\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"\"]]"
+          ],
+          "cells": [
+            "Changed",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Decimal text",
+          "source": "k,v\n1,\"12.30\"",
+          "expected": "[[\"k\",\"v\"],[\"1\",\"12.30\"]]",
+          "key": "decimal-text",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"1\",\"\\\"12.30\\\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"12.30\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"12.30\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"12.30\"]]"
+          ],
+          "cells": [
+            "Changed",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Very large ID",
+          "source": "k,v\n1,\"9007199254740993\"",
+          "expected": "[[\"k\",\"v\"],[\"1\",\"9007199254740993\"]]",
+          "key": "very-large-id",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"1\",\"\\\"9007199254740993\\\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"9007199254740993\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"9007199254740993\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"9007199254740993\"]]"
+          ],
+          "cells": [
+            "Changed",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Unquoted ASCII",
+          "source": "k,v\nA,B",
+          "expected": "[[\"k\",\"v\"],[\"A\",\"B\"]]",
+          "key": "unquoted-ascii",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"A\",\"B\"]]",
+            "[[\"k\",\"v\"],[\"A\",\"B\"]]",
+            "[[\"k\",\"v\"],[\"A\",\"B\"]]",
+            "[[\"k\",\"v\"],[\"A\",\"B\"]]"
+          ],
+          "cells": [
+            "Match",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Trailing comma",
+          "source": "k,v\n1,",
+          "expected": "[[\"k\",\"v\"],[\"1\",\"\"]]",
+          "key": "trailing-comma",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"1\",\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"\"]]"
+          ],
+          "cells": [
+            "Match",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Leading comma",
+          "source": "k,v\n,B",
+          "expected": "[[\"k\",\"v\"],[\"\",\"B\"]]",
+          "key": "leading-comma",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"\",\"B\"]]",
+            "[[\"k\",\"v\"],[\"\",\"B\"]]",
+            "[[\"k\",\"v\"],[\"\",\"B\"]]",
+            "[[\"k\",\"v\"],[\"\",\"B\"]]"
+          ],
+          "cells": [
+            "Match",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Quoted CRLF",
+          "source": "k,v\n1,\"a\r\nb\"",
+          "expected": "[[\"k\",\"v\"],[\"1\",\"a\\r\\nb\"]]",
+          "key": "quoted-crlf",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"1\",\"\\\"a\\r\"],[\"b\\\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"a\\r\\nb\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"a\\r\\nb\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"a\\r\\nb\"]]"
+          ],
+          "cells": [
+            "Changed",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Escaped pair",
+          "source": "k,v\n1,\"\"\"a\"\"\"",
+          "expected": "[[\"k\",\"v\"],[\"1\",\"\\\"a\\\"\"]]",
+          "key": "escaped-pair",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"1\",\"\\\"\\\"\\\"a\\\"\\\"\\\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"\\\"a\\\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"\\\"a\\\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"\\\"a\\\"\"]]"
+          ],
+          "cells": [
+            "Changed",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Tab",
+          "source": "k,v\n1,a\tb",
+          "expected": "[[\"k\",\"v\"],[\"1\",\"a\\tb\"]]",
+          "key": "tab",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"1\",\"a\\tb\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"a\\tb\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"a\\tb\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"a\\tb\"]]"
+          ],
+          "cells": [
+            "Match",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Semicolon",
+          "source": "k,v\n1,a;b",
+          "expected": "[[\"k\",\"v\"],[\"1\",\"a;b\"]]",
+          "key": "semicolon",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"1\",\"a;b\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"a;b\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"a;b\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"a;b\"]]"
+          ],
+          "cells": [
+            "Match",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Two empty cells",
+          "source": "k,v\n,",
+          "expected": "[[\"k\",\"v\"],[\"\",\"\"]]",
+          "key": "two-empty-cells",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"\",\"\"]]",
+            "[[\"k\",\"v\"],[\"\",\"\"]]",
+            "[[\"k\",\"v\"],[\"\",\"\"]]",
+            "[[\"k\",\"v\"],[\"\",\"\"]]"
+          ],
+          "cells": [
+            "Match",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Quoted code",
+          "source": "k,v\n1,\"001\"",
+          "expected": "[[\"k\",\"v\"],[\"1\",\"001\"]]",
+          "key": "quoted-code",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"1\",\"\\\"001\\\"\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"001\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"001\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"001\"]]"
+          ],
+          "cells": [
+            "Changed",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Japanese comma",
+          "source": "k,v\n1,東京、大阪",
+          "expected": "[[\"k\",\"v\"],[\"1\",\"東京、大阪\"]]",
+          "key": "japanese-comma",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"1\",\"東京、大阪\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"東京、大阪\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"東京、大阪\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"東京、大阪\"]]"
+          ],
+          "cells": [
+            "Match",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Plain decimal",
+          "source": "k,v\n1,1.00",
+          "expected": "[[\"k\",\"v\"],[\"1\",\"1.00\"]]",
+          "key": "plain-decimal",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"1\",\"1.00\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"1.00\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"1.00\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"1.00\"]]"
+          ],
+          "cells": [
+            "Match",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Literal null",
+          "source": "k,v\n1,null",
+          "expected": "[[\"k\",\"v\"],[\"1\",\"null\"]]",
+          "key": "literal-null",
+          "outputs": [
+            "[[\"k\",\"v\"],[\"1\",\"null\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"null\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"null\"]]",
+            "[[\"k\",\"v\"],[\"1\",\"null\"]]"
+          ],
+          "cells": [
+            "Match",
+            "Match",
+            "Match",
+            "Match"
+          ]
+        }
+      ]
+    },
+    "xml": {
+      "columns": [
+        "Split tags",
+        "minidom",
+        "ET.indent"
+      ],
+      "rows": [
+        {
+          "name": "Inline spacing",
+          "source": "<p>Hello <b>Ada</b> Lee</p>",
+          "expected": "<p>Hello <b>Ada</b> Lee</p>",
+          "key": "inline-spacing",
+          "reference": "Hello Ada Lee",
+          "outputs": [
+            "<p>Hello <b>Ada</b> Lee</p>",
+            "<p>\n  Hello \n  <b>Ada</b>\n   Lee\n</p>\n",
+            "<p>Hello <b>Ada</b> Lee</p>"
+          ],
+          "texts": [
+            "Hello Ada Lee",
+            "\n  Hello \n  Ada\n   Lee\n",
+            "Hello Ada Lee"
+          ],
+          "cells": [
+            "Match",
+            "Changed",
+            "Match"
+          ]
+        },
+        {
+          "name": "Significant gap",
+          "source": "<p><b>Ada</b> <b>Lee</b></p>",
+          "expected": "<p><b>Ada</b> <b>Lee</b></p>",
+          "key": "significant-gap",
+          "reference": "Ada Lee",
+          "outputs": [
+            "<p>\n<b>Ada</b> <b>Lee</b>\n</p>",
+            "<p>\n  <b>Ada</b>\n   \n  <b>Lee</b>\n</p>\n",
+            "<p>\n  <b>Ada</b>\n  <b>Lee</b>\n</p>"
+          ],
+          "texts": [
+            "\nAda Lee\n",
+            "\n  Ada\n   \n  Lee\n",
+            "\n  Ada\n  Lee\n"
+          ],
+          "cells": [
+            "Changed",
+            "Changed",
+            "Changed"
+          ]
+        },
+        {
+          "name": "Preserved code",
+          "source": "<code xml:space=\"preserve\">  x  y </code>",
+          "expected": "<code xml:space=\"preserve\">  x  y </code>",
+          "key": "preserved-code",
+          "reference": "  x  y ",
+          "outputs": [
+            "<code xml:space=\"preserve\">  x  y </code>",
+            "<code xml:space=\"preserve\">  x  y </code>\n",
+            "<code xml:space=\"preserve\">  x  y </code>"
+          ],
+          "texts": [
+            "  x  y ",
+            "  x  y ",
+            "  x  y "
+          ],
+          "cells": [
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "CDATA",
+          "source": "<p><![CDATA[a  < b]]></p>",
+          "expected": "<p><![CDATA[a  < b]]></p>",
+          "key": "cdata",
+          "reference": "a  < b",
+          "outputs": [
+            "<p>\n<![CDATA[a  < b]]>\n</p>",
+            "<p><![CDATA[a  < b]]></p>\n",
+            "<p>a  &lt; b</p>"
+          ],
+          "texts": [
+            "\na  < b\n",
+            "a  < b",
+            "a  < b"
+          ],
+          "cells": [
+            "Changed",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Element indentation",
+          "source": "<root><id>7</id></root>",
+          "expected": "<root>\n  <id>7</id>\n</root>",
+          "key": "element-indentation",
+          "reference": "7",
+          "outputs": [
+            "<root>\n<id>7</id>\n</root>",
+            "<root>\n  <id>7</id>\n</root>\n",
+            "<root>\n  <id>7</id>\n</root>"
+          ],
+          "texts": [
+            "\n7\n",
+            "\n  7\n",
+            "\n  7\n"
+          ],
+          "cells": [
+            "Changed",
+            "Changed",
+            "Changed"
+          ]
+        },
+        {
+          "name": "Two inline tags",
+          "source": "<p>Go <b>to</b><i>day</i>.</p>",
+          "expected": "<p>Go <b>to</b><i>day</i>.</p>",
+          "key": "two-inline-tags",
+          "reference": "Go today.",
+          "outputs": [
+            "<p>Go <b>to</b>\n<i>day</i>.</p>",
+            "<p>\n  Go \n  <b>to</b>\n  <i>day</i>\n  .\n</p>\n",
+            "<p>Go <b>to</b>\n  <i>day</i>.</p>"
+          ],
+          "texts": [
+            "Go to\nday.",
+            "\n  Go \n  to\n  day\n  .\n",
+            "Go to\n  day."
+          ],
+          "cells": [
+            "Changed",
+            "Changed",
+            "Changed"
+          ]
+        },
+        {
+          "name": "Preserved children",
+          "source": "<r xml:space=\"preserve\"><a/><b/></r>",
+          "expected": "<r xml:space=\"preserve\"><a/><b/></r>",
+          "key": "preserved-children",
+          "reference": "",
+          "outputs": [
+            "<r xml:space=\"preserve\">\n<a/>\n<b/>\n</r>",
+            "<r xml:space=\"preserve\">\n  <a/>\n  <b/>\n</r>\n",
+            "<r xml:space=\"preserve\">\n  <a />\n  <b />\n</r>"
+          ],
+          "texts": [
+            "\n\n\n",
+            "\n  \n  \n",
+            "\n  \n  \n"
+          ],
+          "cells": [
+            "Changed",
+            "Changed",
+            "Changed"
+          ]
+        },
+        {
+          "name": "Escaped operator",
+          "source": "<x>a &amp; b</x>",
+          "expected": "<x>a &amp; b</x>",
+          "key": "escaped-operator",
+          "reference": "a & b",
+          "outputs": [
+            "<x>a &amp; b</x>",
+            "<x>a &amp; b</x>\n",
+            "<x>a &amp; b</x>"
+          ],
+          "texts": [
+            "a & b",
+            "a & b",
+            "a & b"
+          ],
+          "cells": [
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Nested phrase",
+          "source": "<r>Hi <a><i>there</i></a>!</r>",
+          "expected": "<r>Hi <a><i>there</i></a>!</r>",
+          "key": "nested-phrase",
+          "reference": "Hi there!",
+          "outputs": [
+            "<r>Hi <a>\n<i>there</i>\n</a>!</r>",
+            "<r>\n  Hi \n  <a>\n    <i>there</i>\n  </a>\n  !\n</r>\n",
+            "<r>Hi <a>\n    <i>there</i>\n  </a>!</r>"
+          ],
+          "texts": [
+            "Hi \nthere\n!",
+            "\n  Hi \n  \n    there\n  \n  !\n",
+            "Hi \n    there\n  !"
+          ],
+          "cells": [
+            "Changed",
+            "Changed",
+            "Changed"
+          ]
+        },
+        {
+          "name": "Empty document element",
+          "source": "<r/>",
+          "expected": "<r/>",
+          "key": "empty-document-element",
+          "reference": "",
+          "outputs": [
+            "<r/>",
+            "<r/>\n",
+            "<r />"
+          ],
+          "texts": [
+            "",
+            "",
+            ""
+          ],
+          "cells": [
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Unicode text",
+          "source": "<p>日本語 <b>例</b>。</p>",
+          "expected": "<p>日本語 <b>例</b>。</p>",
+          "key": "unicode-text",
+          "reference": "日本語 例。",
+          "outputs": [
+            "<p>日本語 <b>例</b>。</p>",
+            "<p>\n  日本語 \n  <b>例</b>\n  。\n</p>\n",
+            "<p>日本語 <b>例</b>。</p>"
+          ],
+          "texts": [
+            "日本語 例。",
+            "\n  日本語 \n  例\n  。\n",
+            "日本語 例。"
+          ],
+          "cells": [
+            "Match",
+            "Changed",
+            "Match"
+          ]
+        },
+        {
+          "name": "Nested emphasis",
+          "source": "<p><b>red</b><i>blue</i></p>",
+          "key": "nested-emphasis",
+          "reference": "redblue",
+          "outputs": [
+            "<p>\n<b>red</b>\n<i>blue</i>\n</p>",
+            "<p>\n  <b>red</b>\n  <i>blue</i>\n</p>\n",
+            "<p>\n  <b>red</b>\n  <i>blue</i>\n</p>"
+          ],
+          "texts": [
+            "\nred\nblue\n",
+            "\n  red\n  blue\n",
+            "\n  red\n  blue\n"
+          ],
+          "cells": [
+            "Changed",
+            "Changed",
+            "Changed"
+          ]
+        },
+        {
+          "name": "Break before text",
+          "source": "<p><br/>text</p>",
+          "key": "break-before-text",
+          "reference": "text",
+          "outputs": [
+            "<p>\n<br/>text</p>",
+            "<p>\n  <br/>\n  text\n</p>\n",
+            "<p>\n  <br />text</p>"
+          ],
+          "texts": [
+            "\ntext",
+            "\n  \n  text\n",
+            "\n  text"
+          ],
+          "cells": [
+            "Changed",
+            "Changed",
+            "Changed"
+          ]
+        },
+        {
+          "name": "Tabs",
+          "source": "<p><b>one</b>\t<b>two</b></p>",
+          "key": "tabs",
+          "reference": "one\ttwo",
+          "outputs": [
+            "<p>\n<b>one</b>\t<b>two</b>\n</p>",
+            "<p>\n  <b>one</b>\n  \t\n  <b>two</b>\n</p>\n",
+            "<p>\n  <b>one</b>\n  <b>two</b>\n</p>"
+          ],
+          "texts": [
+            "\none\ttwo\n",
+            "\n  one\n  \t\n  two\n",
+            "\n  one\n  two\n"
+          ],
+          "cells": [
+            "Changed",
+            "Changed",
+            "Changed"
+          ]
+        },
+        {
+          "name": "Comment between",
+          "source": "<p>a<!-- keep -->b</p>",
+          "key": "comment-between",
+          "reference": "ab",
+          "outputs": [
+            "<p>a<!-- keep -->b</p>",
+            "<p>\n  a\n  <!-- keep -->\n  b\n</p>\n",
+            "<p>ab</p>"
+          ],
+          "texts": [
+            "ab",
+            "\n  a\n  \n  b\n",
+            "ab"
+          ],
+          "cells": [
+            "Match",
+            "Changed",
+            "Match"
+          ]
+        },
+        {
+          "name": "Preserved inline",
+          "source": "<p xml:space=\"preserve\"><b>x</b><i>y</i></p>",
+          "key": "preserved-inline",
+          "reference": "xy",
+          "outputs": [
+            "<p xml:space=\"preserve\">\n<b>x</b>\n<i>y</i>\n</p>",
+            "<p xml:space=\"preserve\">\n  <b>x</b>\n  <i>y</i>\n</p>\n",
+            "<p xml:space=\"preserve\">\n  <b>x</b>\n  <i>y</i>\n</p>"
+          ],
+          "texts": [
+            "\nx\ny\n",
+            "\n  x\n  y\n",
+            "\n  x\n  y\n"
+          ],
+          "cells": [
+            "Changed",
+            "Changed",
+            "Changed"
+          ]
+        },
+        {
+          "name": "Line break",
+          "source": "<p>line 1\nline 2</p>",
+          "key": "line-break",
+          "reference": "line 1\nline 2",
+          "outputs": [
+            "<p>line 1\nline 2</p>",
+            "<p>line 1\nline 2</p>\n",
+            "<p>line 1\nline 2</p>"
+          ],
+          "texts": [
+            "line 1\nline 2",
+            "line 1\nline 2",
+            "line 1\nline 2"
+          ],
+          "cells": [
+            "Match",
+            "Match",
+            "Match"
+          ]
+        },
+        {
+          "name": "Entity boundary",
+          "source": "<p><i>&amp;</i><i>&lt;</i></p>",
+          "key": "entity-boundary",
+          "reference": "&<",
+          "outputs": [
+            "<p>\n<i>&amp;</i>\n<i>&lt;</i>\n</p>",
+            "<p>\n  <i>&amp;</i>\n  <i>&lt;</i>\n</p>\n",
+            "<p>\n  <i>&amp;</i>\n  <i>&lt;</i>\n</p>"
+          ],
+          "texts": [
+            "\n&\n<\n",
+            "\n  &\n  <\n",
+            "\n  &\n  <\n"
+          ],
+          "cells": [
+            "Changed",
+            "Changed",
+            "Changed"
+          ]
+        },
+        {
+          "name": "Nested lists",
+          "source": "<ul><li>A</li><li>B</li></ul>",
+          "key": "nested-lists",
+          "reference": "AB",
+          "outputs": [
+            "<ul>\n<li>A</li>\n<li>B</li>\n</ul>",
+            "<ul>\n  <li>A</li>\n  <li>B</li>\n</ul>\n",
+            "<ul>\n  <li>A</li>\n  <li>B</li>\n</ul>"
+          ],
+          "texts": [
+            "\nA\nB\n",
+            "\n  A\n  B\n",
+            "\n  A\n  B\n"
+          ],
+          "cells": [
+            "Changed",
+            "Changed",
+            "Changed"
+          ]
+        },
+        {
+          "name": "Two paragraphs",
+          "source": "<div><p>A</p><p>B</p></div>",
+          "key": "two-paragraphs",
+          "reference": "AB",
+          "outputs": [
+            "<div>\n<p>A</p>\n<p>B</p>\n</div>",
+            "<div>\n  <p>A</p>\n  <p>B</p>\n</div>\n",
+            "<div>\n  <p>A</p>\n  <p>B</p>\n</div>"
+          ],
+          "texts": [
+            "\nA\nB\n",
+            "\n  A\n  B\n",
+            "\n  A\n  B\n"
+          ],
+          "cells": [
+            "Changed",
+            "Changed",
+            "Changed"
+          ]
+        }
+      ]
+    },
+    "tokens": {
+      "columns": [
+        "o200k_base",
+        "cl100k_base",
+        "p50k_base",
+        "r50k_base"
+      ],
+      "rows": [
+        {
+          "name": "Punctuation",
+          "source": "Hello, world!",
+          "key": "punctuation",
+          "cells": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "name": "Japanese greeting",
+          "source": "こんにちは、世界！",
+          "key": "japanese-greeting",
+          "cells": [
+            4,
+            6,
+            14,
+            14
+          ]
+        },
+        {
+          "name": "Mixed scripts",
+          "source": "漢字とかな",
+          "key": "mixed-scripts",
+          "cells": [
+            4,
+            6,
+            8,
+            8
+          ]
+        },
+        {
+          "name": "Emoji",
+          "source": "🐝🚀",
+          "key": "emoji",
+          "cells": [
+            4,
+            6,
+            6,
+            6
+          ]
+        },
+        {
+          "name": "JSON",
+          "source": "{\"id\":\"007\",\"amount\":42}",
+          "key": "json",
+          "cells": [
+            9,
+            9,
+            9,
+            9
+          ]
+        },
+        {
+          "name": "JavaScript",
+          "source": "const id = 42;",
+          "key": "javascript",
+          "cells": [
+            6,
+            6,
+            5,
+            5
+          ]
+        },
+        {
+          "name": "Python",
+          "source": "def add(a, b):\n    return a + b",
+          "key": "python",
+          "cells": [
+            11,
+            11,
+            13,
+            15
+          ]
+        },
+        {
+          "name": "Rust",
+          "source": "fn main() { println!(\"hi\"); }",
+          "key": "rust",
+          "cells": [
+            9,
+            9,
+            10,
+            10
+          ]
+        },
+        {
+          "name": "SQL",
+          "source": "SELECT id, name FROM users WHERE active = true;",
+          "key": "sql",
+          "cells": [
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        {
+          "name": "HTML",
+          "source": "<a href=\"/docs\">Read docs</a>",
+          "key": "html",
+          "cells": [
+            10,
+            10,
+            11,
+            11
+          ]
+        },
+        {
+          "name": "Markdown",
+          "source": "## Setup\n\n- Install\n- Test",
+          "key": "markdown",
+          "cells": [
+            8,
+            8,
+            9,
+            9
+          ]
+        },
+        {
+          "name": "Arabic",
+          "source": "مرحبًا بالعالم",
+          "key": "arabic",
+          "cells": [
+            5,
+            12,
+            14,
+            14
+          ]
+        },
+        {
+          "name": "English",
+          "source": "The quick brown fox jumps over the lazy dog.",
+          "key": "english",
+          "cells": [
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        {
+          "name": "French",
+          "source": "Bonjour tout le monde !",
+          "key": "french",
+          "cells": [
+            5,
+            5,
+            9,
+            9
+          ]
+        },
+        {
+          "name": "Korean",
+          "source": "안녕하세요 세계",
+          "key": "korean",
+          "cells": [
+            3,
+            9,
+            20,
+            20
+          ]
+        },
+        {
+          "name": "Hindi",
+          "source": "नमस्ते दुनिया",
+          "key": "hindi",
+          "cells": [
+            5,
+            13,
+            23,
+            23
+          ]
+        },
+        {
+          "name": "Chinese",
+          "source": "你好，世界！",
+          "key": "chinese",
+          "cells": [
+            4,
+            7,
+            14,
+            14
+          ]
+        },
+        {
+          "name": "Spanish",
+          "source": "¡Hola, mundo!",
+          "key": "spanish",
+          "cells": [
+            5,
+            5,
+            8,
+            8
+          ]
+        },
+        {
+          "name": "TypeScript",
+          "source": "const ok: boolean = true;",
+          "key": "typescript",
+          "cells": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        {
+          "name": "Formatted JSON",
+          "source": "{\n  \"id\": \"007\",\n  \"amount\": 42\n}",
+          "key": "formatted-json",
+          "cells": [
+            16,
+            16,
+            17,
+            17
+          ]
+        },
+        {
+          "name": "URL",
+          "source": "https://runvibekit.com/tools/token-counter/",
+          "key": "url",
+          "cells": [
+            12,
+            12,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "CSS",
+          "source": ".card { display: grid; gap: 12px; }",
+          "key": "css",
+          "cells": [
+            13,
+            13,
+            13,
+            13
+          ]
+        },
+        {
+          "name": "Whitespace",
+          "source": "a    b\tc",
+          "key": "whitespace",
+          "cells": [
+            4,
+            4,
+            5,
+            7
+          ]
+        },
+        {
+          "name": "Emoji sequence",
+          "source": "👩‍💻🌱",
+          "key": "emoji-sequence",
+          "cells": [
+            7,
+            10,
+            10,
+            10
+          ]
+        },
+        {
+          "name": "English instruction",
+          "source": "Save the file and close the window.",
+          "key": "english-instruction",
+          "cells": [
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "name": "English JSON",
+          "source": "{\"message\":\"Save the file and close the window.\"}",
+          "key": "english-json",
+          "cells": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        {
+          "name": "French instruction",
+          "source": "Enregistrez le fichier et fermez la fenêtre.",
+          "key": "french-instruction",
+          "cells": [
+            12,
+            12,
+            18,
+            18
+          ]
+        },
+        {
+          "name": "French JSON",
+          "source": "{\"message\":\"Enregistrez le fichier et fermez la fenêtre.\"}",
+          "key": "french-json",
+          "cells": [
+            16,
+            16,
+            22,
+            22
+          ]
+        },
+        {
+          "name": "German instruction",
+          "source": "Speichere die Datei und schließe das Fenster.",
+          "key": "german-instruction",
+          "cells": [
+            12,
+            14,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "German JSON",
+          "source": "{\"message\":\"Speichere die Datei und schließe das Fenster.\"}",
+          "key": "german-json",
+          "cells": [
+            16,
+            18,
+            20,
+            20
+          ]
+        },
+        {
+          "name": "Spanish instruction",
+          "source": "Guarda el archivo y cierra la ventana.",
+          "key": "spanish-instruction",
+          "cells": [
+            10,
+            10,
+            12,
+            12
+          ]
+        },
+        {
+          "name": "Spanish JSON",
+          "source": "{\"message\":\"Guarda el archivo y cierra la ventana.\"}",
+          "key": "spanish-json",
+          "cells": [
+            14,
+            14,
+            16,
+            16
+          ]
+        },
+        {
+          "name": "Italian instruction",
+          "source": "Salva il file e chiudi la finestra.",
+          "key": "italian-instruction",
+          "cells": [
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        {
+          "name": "Italian JSON",
+          "source": "{\"message\":\"Salva il file e chiudi la finestra.\"}",
+          "key": "italian-json",
+          "cells": [
+            15,
+            15,
+            15,
+            15
+          ]
+        },
+        {
+          "name": "Portuguese instruction",
+          "source": "Salve o arquivo e feche a janela.",
+          "key": "portuguese-instruction",
+          "cells": [
+            10,
+            11,
+            13,
+            13
+          ]
+        },
+        {
+          "name": "Portuguese JSON",
+          "source": "{\"message\":\"Salve o arquivo e feche a janela.\"}",
+          "key": "portuguese-json",
+          "cells": [
+            14,
+            15,
+            17,
+            17
+          ]
+        },
+        {
+          "name": "Japanese instruction",
+          "source": "ファイルを保存してウィンドウを閉じてください。",
+          "key": "japanese-instruction",
+          "cells": [
+            15,
+            19,
+            26,
+            26
+          ]
+        },
+        {
+          "name": "Japanese JSON",
+          "source": "{\"message\":\"ファイルを保存してウィンドウを閉じてください。\"}",
+          "key": "japanese-json",
+          "cells": [
+            19,
+            23,
+            30,
+            30
+          ]
+        },
+        {
+          "name": "Chinese instruction",
+          "source": "保存文件并关闭窗口。",
+          "key": "chinese-instruction",
+          "cells": [
+            6,
+            8,
+            20,
+            20
+          ]
+        },
+        {
+          "name": "Chinese JSON",
+          "source": "{\"message\":\"保存文件并关闭窗口。\"}",
+          "key": "chinese-json",
+          "cells": [
+            10,
+            12,
+            24,
+            24
+          ]
+        },
+        {
+          "name": "Korean instruction",
+          "source": "파일을 저장하고 창을 닫으세요.",
+          "key": "korean-instruction",
+          "cells": [
+            11,
+            15,
+            36,
+            36
+          ]
+        },
+        {
+          "name": "Korean JSON",
+          "source": "{\"message\":\"파일을 저장하고 창을 닫으세요.\"}",
+          "key": "korean-json",
+          "cells": [
+            15,
+            19,
+            40,
+            40
+          ]
+        },
+        {
+          "name": "Hindi instruction",
+          "source": "फ़ाइल सहेजें और विंडो बंद करें।",
+          "key": "hindi-instruction",
+          "cells": [
+            14,
+            35,
+            51,
+            51
+          ]
+        },
+        {
+          "name": "Hindi JSON",
+          "source": "{\"message\":\"फ़ाइल सहेजें और विंडो बंद करें।\"}",
+          "key": "hindi-json",
+          "cells": [
+            18,
+            39,
+            55,
+            55
+          ]
+        },
+        {
+          "name": "Arabic instruction",
+          "source": "احفظ الملف وأغلق النافذة.",
+          "key": "arabic-instruction",
+          "cells": [
+            10,
+            18,
+            28,
+            28
+          ]
+        },
+        {
+          "name": "Arabic JSON",
+          "source": "{\"message\":\"احفظ الملف وأغلق النافذة.\"}",
+          "key": "arabic-json",
+          "cells": [
+            14,
+            22,
+            32,
+            32
+          ]
+        },
+        {
+          "name": "Russian instruction",
+          "source": "Сохраните файл и закройте окно.",
+          "key": "russian-instruction",
+          "cells": [
+            10,
+            13,
+            35,
+            35
+          ]
+        },
+        {
+          "name": "Russian JSON",
+          "source": "{\"message\":\"Сохраните файл и закройте окно.\"}",
+          "key": "russian-json",
+          "cells": [
+            14,
+            17,
+            39,
+            39
+          ]
+        }
+      ]
+    },
+    "images": {
+      "columns": [
+        "SVG",
+        "SVG.gz",
+        "PNG",
+        "WebP LL",
+        "WebP 85",
+        "AVIF 65"
+      ],
+      "rows": [
+        {
+          "name": "Orbit 64px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"25\" fill=\"#5834ac\"/><circle cx=\"40\" cy=\"20\" r=\"6\" fill=\"#ffd881\"/></svg>",
+          "width": 64,
+          "key": "orbit-64px",
+          "cells": [
+            182,
+            151,
+            939,
+            632,
+            850,
+            1007
+          ],
+          "mae": [
+            0,
+            0,
+            1.0023,
+            0.3582
+          ]
+        },
+        {
+          "name": "Orbit 256px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"25\" fill=\"#5834ac\"/><circle cx=\"40\" cy=\"20\" r=\"6\" fill=\"#ffd881\"/></svg>",
+          "width": 256,
+          "key": "orbit-256px",
+          "cells": [
+            182,
+            151,
+            4411,
+            2508,
+            2992,
+            2757
+          ],
+          "mae": [
+            0,
+            0,
+            0.3987,
+            0.1928
+          ]
+        },
+        {
+          "name": "Orbit 1024px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"25\" fill=\"#5834ac\"/><circle cx=\"40\" cy=\"20\" r=\"6\" fill=\"#ffd881\"/></svg>",
+          "width": 1024,
+          "key": "orbit-1024px",
+          "cells": [
+            182,
+            151,
+            24261,
+            9164,
+            13754,
+            10303
+          ],
+          "mae": [
+            0,
+            0,
+            0.2208,
+            0.1723
+          ]
+        },
+        {
+          "name": "Signal 64px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><path d=\"M6 35L21 50L58 11\" stroke=\"#149682\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"8\"/></svg>",
+          "width": 64,
+          "key": "signal-64px",
+          "cells": [
+            187,
+            161,
+            903,
+            606,
+            830,
+            957
+          ],
+          "mae": [
+            0,
+            0,
+            0.4315,
+            0.2423
+          ]
+        },
+        {
+          "name": "Signal 256px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><path d=\"M6 35L21 50L58 11\" stroke=\"#149682\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"8\"/></svg>",
+          "width": 256,
+          "key": "signal-256px",
+          "cells": [
+            187,
+            161,
+            3588,
+            1428,
+            2794,
+            2834
+          ],
+          "mae": [
+            0,
+            0,
+            0.1659,
+            0.1022
+          ]
+        },
+        {
+          "name": "Signal 1024px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><path d=\"M6 35L21 50L58 11\" stroke=\"#149682\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"8\"/></svg>",
+          "width": 1024,
+          "key": "signal-1024px",
+          "cells": [
+            187,
+            161,
+            19492,
+            4154,
+            11688,
+            10608
+          ],
+          "mae": [
+            0,
+            0,
+            0.0797,
+            0.074
+          ]
+        },
+        {
+          "name": "Grid 64px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(0,70%,50%)\"/><rect x=\"8\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(5,70%,50%)\"/><rect x=\"16\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(10,70%,50%)\"/><rect x=\"24\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(15,70%,50%)\"/><rect x=\"32\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(20,70%,50%)\"/><rect x=\"40\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(25,70%,50%)\"/><rect x=\"48\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(30,70%,50%)\"/><rect x=\"56\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(35,70%,50%)\"/><rect x=\"0\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(40,70%,50%)\"/><rect x=\"8\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(45,70%,50%)\"/><rect x=\"16\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(50,70%,50%)\"/><rect x=\"24\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(55,70%,50%)\"/><rect x=\"32\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(60,70%,50%)\"/><rect x=\"40\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(65,70%,50%)\"/><rect x=\"48\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(70,70%,50%)\"/><rect x=\"56\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(75,70%,50%)\"/><rect x=\"0\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(80,70%,50%)\"/><rect x=\"8\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(85,70%,50%)\"/><rect x=\"16\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(90,70%,50%)\"/><rect x=\"24\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(95,70%,50%)\"/><rect x=\"32\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(100,70%,50%)\"/><rect x=\"40\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(105,70%,50%)\"/><rect x=\"48\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(110,70%,50%)\"/><rect x=\"56\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(115,70%,50%)\"/><rect x=\"0\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(120,70%,50%)\"/><rect x=\"8\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(125,70%,50%)\"/><rect x=\"16\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(130,70%,50%)\"/><rect x=\"24\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(135,70%,50%)\"/><rect x=\"32\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(140,70%,50%)\"/><rect x=\"40\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(145,70%,50%)\"/><rect x=\"48\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(150,70%,50%)\"/><rect x=\"56\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(155,70%,50%)\"/><rect x=\"0\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(160,70%,50%)\"/><rect x=\"8\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(165,70%,50%)\"/><rect x=\"16\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(170,70%,50%)\"/><rect x=\"24\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(175,70%,50%)\"/><rect x=\"32\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(180,70%,50%)\"/><rect x=\"40\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(185,70%,50%)\"/><rect x=\"48\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(190,70%,50%)\"/><rect x=\"56\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(195,70%,50%)\"/><rect x=\"0\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(200,70%,50%)\"/><rect x=\"8\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(205,70%,50%)\"/><rect x=\"16\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(210,70%,50%)\"/><rect x=\"24\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(215,70%,50%)\"/><rect x=\"32\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(220,70%,50%)\"/><rect x=\"40\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(225,70%,50%)\"/><rect x=\"48\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(230,70%,50%)\"/><rect x=\"56\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(235,70%,50%)\"/><rect x=\"0\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(240,70%,50%)\"/><rect x=\"8\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(245,70%,50%)\"/><rect x=\"16\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(250,70%,50%)\"/><rect x=\"24\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(255,70%,50%)\"/><rect x=\"32\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(260,70%,50%)\"/><rect x=\"40\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(265,70%,50%)\"/><rect x=\"48\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(270,70%,50%)\"/><rect x=\"56\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(275,70%,50%)\"/><rect x=\"0\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(280,70%,50%)\"/><rect x=\"8\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(285,70%,50%)\"/><rect x=\"16\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(290,70%,50%)\"/><rect x=\"24\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(295,70%,50%)\"/><rect x=\"32\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(300,70%,50%)\"/><rect x=\"40\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(305,70%,50%)\"/><rect x=\"48\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(310,70%,50%)\"/><rect x=\"56\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(315,70%,50%)\"/></svg>",
+          "width": 64,
+          "key": "grid-64px",
+          "cells": [
+            4707,
+            423,
+            2130,
+            1320,
+            356,
+            1545
+          ],
+          "mae": [
+            0,
+            0,
+            1.8506,
+            0.5026
+          ]
+        },
+        {
+          "name": "Grid 256px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(0,70%,50%)\"/><rect x=\"8\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(5,70%,50%)\"/><rect x=\"16\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(10,70%,50%)\"/><rect x=\"24\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(15,70%,50%)\"/><rect x=\"32\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(20,70%,50%)\"/><rect x=\"40\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(25,70%,50%)\"/><rect x=\"48\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(30,70%,50%)\"/><rect x=\"56\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(35,70%,50%)\"/><rect x=\"0\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(40,70%,50%)\"/><rect x=\"8\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(45,70%,50%)\"/><rect x=\"16\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(50,70%,50%)\"/><rect x=\"24\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(55,70%,50%)\"/><rect x=\"32\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(60,70%,50%)\"/><rect x=\"40\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(65,70%,50%)\"/><rect x=\"48\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(70,70%,50%)\"/><rect x=\"56\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(75,70%,50%)\"/><rect x=\"0\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(80,70%,50%)\"/><rect x=\"8\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(85,70%,50%)\"/><rect x=\"16\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(90,70%,50%)\"/><rect x=\"24\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(95,70%,50%)\"/><rect x=\"32\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(100,70%,50%)\"/><rect x=\"40\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(105,70%,50%)\"/><rect x=\"48\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(110,70%,50%)\"/><rect x=\"56\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(115,70%,50%)\"/><rect x=\"0\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(120,70%,50%)\"/><rect x=\"8\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(125,70%,50%)\"/><rect x=\"16\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(130,70%,50%)\"/><rect x=\"24\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(135,70%,50%)\"/><rect x=\"32\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(140,70%,50%)\"/><rect x=\"40\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(145,70%,50%)\"/><rect x=\"48\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(150,70%,50%)\"/><rect x=\"56\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(155,70%,50%)\"/><rect x=\"0\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(160,70%,50%)\"/><rect x=\"8\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(165,70%,50%)\"/><rect x=\"16\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(170,70%,50%)\"/><rect x=\"24\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(175,70%,50%)\"/><rect x=\"32\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(180,70%,50%)\"/><rect x=\"40\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(185,70%,50%)\"/><rect x=\"48\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(190,70%,50%)\"/><rect x=\"56\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(195,70%,50%)\"/><rect x=\"0\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(200,70%,50%)\"/><rect x=\"8\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(205,70%,50%)\"/><rect x=\"16\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(210,70%,50%)\"/><rect x=\"24\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(215,70%,50%)\"/><rect x=\"32\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(220,70%,50%)\"/><rect x=\"40\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(225,70%,50%)\"/><rect x=\"48\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(230,70%,50%)\"/><rect x=\"56\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(235,70%,50%)\"/><rect x=\"0\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(240,70%,50%)\"/><rect x=\"8\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(245,70%,50%)\"/><rect x=\"16\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(250,70%,50%)\"/><rect x=\"24\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(255,70%,50%)\"/><rect x=\"32\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(260,70%,50%)\"/><rect x=\"40\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(265,70%,50%)\"/><rect x=\"48\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(270,70%,50%)\"/><rect x=\"56\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(275,70%,50%)\"/><rect x=\"0\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(280,70%,50%)\"/><rect x=\"8\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(285,70%,50%)\"/><rect x=\"16\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(290,70%,50%)\"/><rect x=\"24\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(295,70%,50%)\"/><rect x=\"32\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(300,70%,50%)\"/><rect x=\"40\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(305,70%,50%)\"/><rect x=\"48\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(310,70%,50%)\"/><rect x=\"56\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(315,70%,50%)\"/></svg>",
+          "width": 256,
+          "key": "grid-256px",
+          "cells": [
+            4707,
+            423,
+            12384,
+            9736,
+            5570,
+            7902
+          ],
+          "mae": [
+            0,
+            0,
+            1.8315,
+            0.4507
+          ]
+        },
+        {
+          "name": "Grid 1024px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(0,70%,50%)\"/><rect x=\"8\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(5,70%,50%)\"/><rect x=\"16\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(10,70%,50%)\"/><rect x=\"24\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(15,70%,50%)\"/><rect x=\"32\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(20,70%,50%)\"/><rect x=\"40\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(25,70%,50%)\"/><rect x=\"48\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(30,70%,50%)\"/><rect x=\"56\" y=\"0\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(35,70%,50%)\"/><rect x=\"0\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(40,70%,50%)\"/><rect x=\"8\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(45,70%,50%)\"/><rect x=\"16\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(50,70%,50%)\"/><rect x=\"24\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(55,70%,50%)\"/><rect x=\"32\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(60,70%,50%)\"/><rect x=\"40\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(65,70%,50%)\"/><rect x=\"48\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(70,70%,50%)\"/><rect x=\"56\" y=\"8\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(75,70%,50%)\"/><rect x=\"0\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(80,70%,50%)\"/><rect x=\"8\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(85,70%,50%)\"/><rect x=\"16\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(90,70%,50%)\"/><rect x=\"24\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(95,70%,50%)\"/><rect x=\"32\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(100,70%,50%)\"/><rect x=\"40\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(105,70%,50%)\"/><rect x=\"48\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(110,70%,50%)\"/><rect x=\"56\" y=\"16\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(115,70%,50%)\"/><rect x=\"0\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(120,70%,50%)\"/><rect x=\"8\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(125,70%,50%)\"/><rect x=\"16\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(130,70%,50%)\"/><rect x=\"24\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(135,70%,50%)\"/><rect x=\"32\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(140,70%,50%)\"/><rect x=\"40\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(145,70%,50%)\"/><rect x=\"48\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(150,70%,50%)\"/><rect x=\"56\" y=\"24\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(155,70%,50%)\"/><rect x=\"0\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(160,70%,50%)\"/><rect x=\"8\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(165,70%,50%)\"/><rect x=\"16\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(170,70%,50%)\"/><rect x=\"24\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(175,70%,50%)\"/><rect x=\"32\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(180,70%,50%)\"/><rect x=\"40\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(185,70%,50%)\"/><rect x=\"48\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(190,70%,50%)\"/><rect x=\"56\" y=\"32\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(195,70%,50%)\"/><rect x=\"0\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(200,70%,50%)\"/><rect x=\"8\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(205,70%,50%)\"/><rect x=\"16\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(210,70%,50%)\"/><rect x=\"24\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(215,70%,50%)\"/><rect x=\"32\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(220,70%,50%)\"/><rect x=\"40\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(225,70%,50%)\"/><rect x=\"48\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(230,70%,50%)\"/><rect x=\"56\" y=\"40\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(235,70%,50%)\"/><rect x=\"0\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(240,70%,50%)\"/><rect x=\"8\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(245,70%,50%)\"/><rect x=\"16\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(250,70%,50%)\"/><rect x=\"24\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(255,70%,50%)\"/><rect x=\"32\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(260,70%,50%)\"/><rect x=\"40\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(265,70%,50%)\"/><rect x=\"48\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(270,70%,50%)\"/><rect x=\"56\" y=\"48\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(275,70%,50%)\"/><rect x=\"0\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(280,70%,50%)\"/><rect x=\"8\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(285,70%,50%)\"/><rect x=\"16\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(290,70%,50%)\"/><rect x=\"24\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(295,70%,50%)\"/><rect x=\"32\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(300,70%,50%)\"/><rect x=\"40\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(305,70%,50%)\"/><rect x=\"48\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(310,70%,50%)\"/><rect x=\"56\" y=\"56\" width=\"7\" height=\"7\" rx=\"2\" fill=\"hsl(315,70%,50%)\"/></svg>",
+          "width": 1024,
+          "key": "grid-1024px",
+          "cells": [
+            4707,
+            423,
+            68162,
+            38960,
+            25838,
+            38594
+          ],
+          "mae": [
+            0,
+            0,
+            0.6573,
+            0.2693
+          ]
+        },
+        {
+          "name": "Badge 64px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"12\" fill=\"#5b36db\"/><path d=\"M17 31l11 11 19-20\" stroke=\"white\" fill=\"none\" stroke-width=\"5\"/></svg>",
+          "width": 64,
+          "key": "badge-64px",
+          "cells": [
+            228,
+            177,
+            960,
+            628,
+            704,
+            883
+          ],
+          "mae": [
+            0,
+            0,
+            1.7631,
+            0.4528
+          ]
+        },
+        {
+          "name": "Badge 256px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"12\" fill=\"#5b36db\"/><path d=\"M17 31l11 11 19-20\" stroke=\"white\" fill=\"none\" stroke-width=\"5\"/></svg>",
+          "width": 256,
+          "key": "badge-256px",
+          "cells": [
+            228,
+            177,
+            3464,
+            1836,
+            2658,
+            2361
+          ],
+          "mae": [
+            0,
+            0,
+            0.6341,
+            0.1075
+          ]
+        },
+        {
+          "name": "Badge 1024px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"12\" fill=\"#5b36db\"/><path d=\"M17 31l11 11 19-20\" stroke=\"white\" fill=\"none\" stroke-width=\"5\"/></svg>",
+          "width": 1024,
+          "key": "badge-1024px",
+          "cells": [
+            228,
+            177,
+            21162,
+            6864,
+            11448,
+            8061
+          ],
+          "mae": [
+            0,
+            0,
+            0.5557,
+            0.027
+          ]
+        },
+        {
+          "name": "Bars 64px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><path d=\"M8 56V30h12v26zm18 0V8h12v48zm18 0V18h12v38z\" fill=\"#165ea6\"/></svg>",
+          "width": 64,
+          "key": "bars-64px",
+          "cells": [
+            160,
+            149,
+            184,
+            62,
+            342,
+            559
+          ],
+          "mae": [
+            0,
+            0,
+            1.2392,
+            0.0163
+          ]
+        },
+        {
+          "name": "Bars 256px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><path d=\"M8 56V30h12v26zm18 0V8h12v48zm18 0V18h12v38z\" fill=\"#165ea6\"/></svg>",
+          "width": 256,
+          "key": "bars-256px",
+          "cells": [
+            160,
+            149,
+            1130,
+            62,
+            388,
+            761
+          ],
+          "mae": [
+            0,
+            0,
+            0.4672,
+            0
+          ]
+        },
+        {
+          "name": "Bars 1024px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><path d=\"M8 56V30h12v26zm18 0V8h12v48zm18 0V18h12v38z\" fill=\"#165ea6\"/></svg>",
+          "width": 1024,
+          "key": "bars-1024px",
+          "cells": [
+            160,
+            149,
+            10037,
+            104,
+            2440,
+            896
+          ],
+          "mae": [
+            0,
+            0,
+            0.2764,
+            0
+          ]
+        },
+        {
+          "name": "Rings 64px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"2\" fill=\"none\" stroke=\"hsl(0,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"4.5\" fill=\"none\" stroke=\"hsl(28,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"7\" fill=\"none\" stroke=\"hsl(56,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"9.5\" fill=\"none\" stroke=\"hsl(84,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"12\" fill=\"none\" stroke=\"hsl(112,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"14.5\" fill=\"none\" stroke=\"hsl(140,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"17\" fill=\"none\" stroke=\"hsl(168,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"19.5\" fill=\"none\" stroke=\"hsl(196,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"none\" stroke=\"hsl(224,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"24.5\" fill=\"none\" stroke=\"hsl(252,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"none\" stroke=\"hsl(280,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"29.5\" fill=\"none\" stroke=\"hsl(308,72%,46%)\"/></svg>",
+          "width": 64,
+          "key": "rings-64px",
+          "cells": [
+            932,
+            227,
+            6752,
+            5822,
+            4374,
+            3900
+          ],
+          "mae": [
+            0,
+            0,
+            2.0374,
+            2.8539
+          ]
+        },
+        {
+          "name": "Rings 256px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"2\" fill=\"none\" stroke=\"hsl(0,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"4.5\" fill=\"none\" stroke=\"hsl(28,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"7\" fill=\"none\" stroke=\"hsl(56,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"9.5\" fill=\"none\" stroke=\"hsl(84,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"12\" fill=\"none\" stroke=\"hsl(112,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"14.5\" fill=\"none\" stroke=\"hsl(140,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"17\" fill=\"none\" stroke=\"hsl(168,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"19.5\" fill=\"none\" stroke=\"hsl(196,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"none\" stroke=\"hsl(224,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"24.5\" fill=\"none\" stroke=\"hsl(252,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"none\" stroke=\"hsl(280,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"29.5\" fill=\"none\" stroke=\"hsl(308,72%,46%)\"/></svg>",
+          "width": 256,
+          "key": "rings-256px",
+          "cells": [
+            932,
+            227,
+            36739,
+            29246,
+            27838,
+            21810
+          ],
+          "mae": [
+            0,
+            0,
+            1.1323,
+            0.6232
+          ]
+        },
+        {
+          "name": "Rings 1024px",
+          "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"2\" fill=\"none\" stroke=\"hsl(0,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"4.5\" fill=\"none\" stroke=\"hsl(28,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"7\" fill=\"none\" stroke=\"hsl(56,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"9.5\" fill=\"none\" stroke=\"hsl(84,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"12\" fill=\"none\" stroke=\"hsl(112,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"14.5\" fill=\"none\" stroke=\"hsl(140,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"17\" fill=\"none\" stroke=\"hsl(168,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"19.5\" fill=\"none\" stroke=\"hsl(196,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"none\" stroke=\"hsl(224,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"24.5\" fill=\"none\" stroke=\"hsl(252,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"none\" stroke=\"hsl(280,72%,46%)\"/><circle cx=\"32\" cy=\"32\" r=\"29.5\" fill=\"none\" stroke=\"hsl(308,72%,46%)\"/></svg>",
+          "width": 1024,
+          "key": "rings-1024px",
+          "cells": [
+            932,
+            227,
+            185953,
+            112562,
+            143400,
+            100664
+          ],
+          "mae": [
+            0,
+            0,
+            0.6847,
+            0.227
+          ]
+        }
+      ]
+    }
+  }
+}

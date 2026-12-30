@@ -1,0 +1,113 @@
+[
+  {
+    "name": "Inline spacing",
+    "source": "<p>Hello <b>Ada</b> Lee</p>",
+    "expected": "<p>Hello <b>Ada</b> Lee</p>",
+    "key": "inline-spacing"
+  },
+  {
+    "name": "Significant gap",
+    "source": "<p><b>Ada</b> <b>Lee</b></p>",
+    "expected": "<p><b>Ada</b> <b>Lee</b></p>",
+    "key": "significant-gap"
+  },
+  {
+    "name": "Preserved code",
+    "source": "<code xml:space=\"preserve\">  x  y </code>",
+    "expected": "<code xml:space=\"preserve\">  x  y </code>",
+    "key": "preserved-code"
+  },
+  {
+    "name": "CDATA",
+    "source": "<p><![CDATA[a  < b]]></p>",
+    "expected": "<p><![CDATA[a  < b]]></p>",
+    "key": "cdata"
+  },
+  {
+    "name": "Element indentation",
+    "source": "<root><id>7</id></root>",
+    "expected": "<root>\n  <id>7</id>\n</root>",
+    "key": "element-indentation"
+  },
+  {
+    "name": "Two inline tags",
+    "source": "<p>Go <b>to</b><i>day</i>.</p>",
+    "expected": "<p>Go <b>to</b><i>day</i>.</p>",
+    "key": "two-inline-tags"
+  },
+  {
+    "name": "Preserved children",
+    "source": "<r xml:space=\"preserve\"><a/><b/></r>",
+    "expected": "<r xml:space=\"preserve\"><a/><b/></r>",
+    "key": "preserved-children"
+  },
+  {
+    "name": "Escaped operator",
+    "source": "<x>a &amp; b</x>",
+    "expected": "<x>a &amp; b</x>",
+    "key": "escaped-operator"
+  },
+  {
+    "name": "Nested phrase",
+    "source": "<r>Hi <a><i>there</i></a>!</r>",
+    "expected": "<r>Hi <a><i>there</i></a>!</r>",
+    "key": "nested-phrase"
+  },
+  {
+    "name": "Empty document element",
+    "source": "<r/>",
+    "expected": "<r/>",
+    "key": "empty-document-element"
+  },
+  {
+    "name": "Unicode text",
+    "source": "<p>日本語 <b>例</b>。</p>",
+    "expected": "<p>日本語 <b>例</b>。</p>",
+    "key": "unicode-text"
+  },
+  {
+    "name": "Nested emphasis",
+    "source": "<p><b>red</b><i>blue</i></p>",
+    "key": "nested-emphasis"
+  },
+  {
+    "name": "Break before text",
+    "source": "<p><br/>text</p>",
+    "key": "break-before-text"
+  },
+  {
+    "name": "Tabs",
+    "source": "<p><b>one</b>\t<b>two</b></p>",
+    "key": "tabs"
+  },
+  {
+    "name": "Comment between",
+    "source": "<p>a<!-- keep -->b</p>",
+    "key": "comment-between"
+  },
+  {
+    "name": "Preserved inline",
+    "source": "<p xml:space=\"preserve\"><b>x</b><i>y</i></p>",
+    "key": "preserved-inline"
+  },
+  {
+    "name": "Line break",
+    "source": "<p>line 1\nline 2</p>",
+    "key": "line-break"
+  },
+  {
+    "name": "Entity boundary",
+    "source": "<p><i>&amp;</i><i>&lt;</i></p>",
+    "key": "entity-boundary"
+  },
+  {
+    "name": "Nested lists",
+    "source": "<ul><li>A</li><li>B</li></ul>",
+    "key": "nested-lists"
+  },
+  {
+    "name": "Two paragraphs",
+    "source": "<div><p>A</p><p>B</p></div>",
+    "key": "two-paragraphs"
+  }
+]

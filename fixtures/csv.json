@@ -1,0 +1,146 @@
+[
+  {
+    "name": "Leading zeros",
+    "source": "zip,city\n02108,Boston",
+    "expected": "[[\"zip\",\"city\"],[\"02108\",\"Boston\"]]",
+    "key": "leading-zeros"
+  },
+  {
+    "name": "Embedded comma",
+    "source": "id,name\n1,\"Lee, Jo\"",
+    "expected": "[[\"id\",\"name\"],[\"1\",\"Lee, Jo\"]]",
+    "key": "embedded-comma"
+  },
+  {
+    "name": "Escaped quote",
+    "source": "id,item\n1,\"12\"\" ruler\"",
+    "expected": "[[\"id\",\"item\"],[\"1\",\"12\\\" ruler\"]]",
+    "key": "escaped-quote"
+  },
+  {
+    "name": "Embedded newline",
+    "source": "id,note\n1,\"Front door\nRing bell\"",
+    "expected": "[[\"id\",\"note\"],[\"1\",\"Front door\\nRing bell\"]]",
+    "key": "embedded-newline"
+  },
+  {
+    "name": "Empty final cell",
+    "source": "id,role\n007,",
+    "expected": "[[\"id\",\"role\"],[\"007\",\"\"]]",
+    "key": "empty-final-cell"
+  },
+  {
+    "name": "Unicode",
+    "source": "k,v\n1,\"東京\"",
+    "expected": "[[\"k\",\"v\"],[\"1\",\"東京\"]]",
+    "key": "unicode"
+  },
+  {
+    "name": "Quote and comma",
+    "source": "k,v\n1,\"She said, \"\"Go\"\"\"",
+    "expected": "[[\"k\",\"v\"],[\"1\",\"She said, \\\"Go\\\"\"]]",
+    "key": "quote-and-comma"
+  },
+  {
+    "name": "Padding",
+    "source": "k,v\n1,\" padded \"",
+    "expected": "[[\"k\",\"v\"],[\"1\",\" padded \"]]",
+    "key": "padding"
+  },
+  {
+    "name": "Two lines",
+    "source": "k,v\n1,\"a\nb\"",
+    "expected": "[[\"k\",\"v\"],[\"1\",\"a\\nb\"]]",
+    "key": "two-lines"
+  },
+  {
+    "name": "Empty string",
+    "source": "k,v\n1,\"\"",
+    "expected": "[[\"k\",\"v\"],[\"1\",\"\"]]",
+    "key": "empty-string"
+  },
+  {
+    "name": "Decimal text",
+    "source": "k,v\n1,\"12.30\"",
+    "expected": "[[\"k\",\"v\"],[\"1\",\"12.30\"]]",
+    "key": "decimal-text"
+  },
+  {
+    "name": "Very large ID",
+    "source": "k,v\n1,\"9007199254740993\"",
+    "expected": "[[\"k\",\"v\"],[\"1\",\"9007199254740993\"]]",
+    "key": "very-large-id"
+  },
+  {
+    "name": "Unquoted ASCII",
+    "source": "k,v\nA,B",
+    "expected": "[[\"k\",\"v\"],[\"A\",\"B\"]]",
+    "key": "unquoted-ascii"
+  },
+  {
+    "name": "Trailing comma",
+    "source": "k,v\n1,",
+    "expected": "[[\"k\",\"v\"],[\"1\",\"\"]]",
+    "key": "trailing-comma"
+  },
+  {
+    "name": "Leading comma",
+    "source": "k,v\n,B",
+    "expected": "[[\"k\",\"v\"],[\"\",\"B\"]]",
+    "key": "leading-comma"
+  },
+  {
+    "name": "Quoted CRLF",
+    "source": "k,v\n1,\"a\r\nb\"",
+    "expected": "[[\"k\",\"v\"],[\"1\",\"a\\r\\nb\"]]",
+    "key": "quoted-crlf"
+  },
+  {
+    "name": "Escaped pair",
+    "source": "k,v\n1,\"\"\"a\"\"\"",
+    "expected": "[[\"k\",\"v\"],[\"1\",\"\\\"a\\\"\"]]",
+    "key": "escaped-pair"
+  },
+  {
+    "name": "Tab",
+    "source": "k,v\n1,a\tb",
+    "expected": "[[\"k\",\"v\"],[\"1\",\"a\\tb\"]]",
+    "key": "tab"
+  },
+  {
+    "name": "Semicolon",
+    "source": "k,v\n1,a;b",
+    "expected": "[[\"k\",\"v\"],[\"1\",\"a;b\"]]",
+    "key": "semicolon"
+  },
+  {
+    "name": "Two empty cells",
+    "source": "k,v\n,",
+    "expected": "[[\"k\",\"v\"],[\"\",\"\"]]",
+    "key": "two-empty-cells"
+  },
+  {
+    "name": "Quoted code",
+    "source": "k,v\n1,\"001\"",
+    "expected": "[[\"k\",\"v\"],[\"1\",\"001\"]]",
+    "key": "quoted-code"
+  },
+  {
+    "name": "Japanese comma",
+    "source": "k,v\n1,東京、大阪",
+    "expected": "[[\"k\",\"v\"],[\"1\",\"東京、大阪\"]]",
+    "key": "japanese-comma"
+  },
+  {
+    "name": "Plain decimal",
+    "source": "k,v\n1,1.00",
+    "expected": "[[\"k\",\"v\"],[\"1\",\"1.00\"]]",
+    "key": "plain-decimal"
+  },
+  {
+    "name": "Literal null",
+    "source": "k,v\n1,null",
+    "expected": "[[\"k\",\"v\"],[\"1\",\"null\"]]",
+    "key": "literal-null"
+  }
+]
